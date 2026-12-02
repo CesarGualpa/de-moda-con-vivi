@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Demo data lives in src/data/*.ts, module list (nav + placeholders) in src/data/modules.ts — single place to swap in real data later.
+- App shell (sidebar + header) is src/components/layout/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.

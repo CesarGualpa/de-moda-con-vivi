@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChucheriasRouteImport } from './routes/chucherias'
+import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as FacturacionRouteImport } from './routes/facturacion'
+import { Route as GananciasRouteImport } from './routes/ganancias'
+import { Route as VentasRopaRouteImport } from './routes/ventas-ropa'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChucheriasRoute = ChucheriasRouteImport.update({
+  id: '/chucherias',
+  path: '/chucherias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacturacionRoute = FacturacionRouteImport.update({
+  id: '/facturacion',
+  path: '/facturacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GananciasRoute = GananciasRouteImport.update({
+  id: '/ganancias',
+  path: '/ganancias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VentasRopaRoute = VentasRopaRouteImport.update({
+  id: '/ventas-ropa',
+  path: '/ventas-ropa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chucherias': typeof ChucheriasRoute
+  '/clientes': typeof ClientesRoute
+  '/facturacion': typeof FacturacionRoute
+  '/ganancias': typeof GananciasRoute
+  '/ventas-ropa': typeof VentasRopaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chucherias': typeof ChucheriasRoute
+  '/clientes': typeof ClientesRoute
+  '/facturacion': typeof FacturacionRoute
+  '/ganancias': typeof GananciasRoute
+  '/ventas-ropa': typeof VentasRopaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chucherias': typeof ChucheriasRoute
+  '/clientes': typeof ClientesRoute
+  '/facturacion': typeof FacturacionRoute
+  '/ganancias': typeof GananciasRoute
+  '/ventas-ropa': typeof VentasRopaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chucherias'
+    | '/clientes'
+    | '/facturacion'
+    | '/ganancias'
+    | '/ventas-ropa'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chucherias'
+    | '/clientes'
+    | '/facturacion'
+    | '/ganancias'
+    | '/ventas-ropa'
+  id:
+    | '__root__'
+    | '/'
+    | '/chucherias'
+    | '/clientes'
+    | '/facturacion'
+    | '/ganancias'
+    | '/ventas-ropa'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChucheriasRoute: typeof ChucheriasRoute
+  ClientesRoute: typeof ClientesRoute
+  FacturacionRoute: typeof FacturacionRoute
+  GananciasRoute: typeof GananciasRoute
+  VentasRopaRoute: typeof VentasRopaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chucherias': {
+      id: '/chucherias'
+      path: '/chucherias'
+      fullPath: '/chucherias'
+      preLoaderRoute: typeof ChucheriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facturacion': {
+      id: '/facturacion'
+      path: '/facturacion'
+      fullPath: '/facturacion'
+      preLoaderRoute: typeof FacturacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ganancias': {
+      id: '/ganancias'
+      path: '/ganancias'
+      fullPath: '/ganancias'
+      preLoaderRoute: typeof GananciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ventas-ropa': {
+      id: '/ventas-ropa'
+      path: '/ventas-ropa'
+      fullPath: '/ventas-ropa'
+      preLoaderRoute: typeof VentasRopaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChucheriasRoute: ChucheriasRoute,
+  ClientesRoute: ClientesRoute,
+  FacturacionRoute: FacturacionRoute,
+  GananciasRoute: GananciasRoute,
+  VentasRopaRoute: VentasRopaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
