@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/layout/AppShell";
 import { ClientesProvider } from "@/context/ClientesContext";
+import { VentasRopaProvider } from "@/context/VentasRopaContext";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -88,7 +89,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Prototipo de gestión comercial para De Moda con Vivi" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "De Moda con Vivi" },
-      { property: "og:description", content: "Prototipo de gestión comercial para De Moda con Vivi" },
+      {
+        property: "og:description",
+        content: "Prototipo de gestión comercial para De Moda con Vivi",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -99,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -130,10 +137,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ClientesProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
-        <Toaster richColors position="top-right" />
+        <VentasRopaProvider>
+          <AppShell>
+            <Outlet />
+          </AppShell>
+          <Toaster richColors position="top-right" />
+        </VentasRopaProvider>
       </ClientesProvider>
     </QueryClientProvider>
   );

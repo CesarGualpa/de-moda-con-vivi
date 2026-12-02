@@ -33,3 +33,4 @@ use the editor.
 - Demo data lives in src/data/*.ts, module list (nav + placeholders) in src/data/modules.ts — single place to swap in real data later.
 - App shell (sidebar + header) is src/components/layout/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
 - Clientes live in ClientesContext (src/context), mounted in __root.tsx, so future modules (Ventas) can read/select them; Cliente.id is internal, never the cédula.
+- Clothing-sale records live in VentasRopaContext inside ClientesProvider at the root, with validation/calculation in src/lib/ventas-ropa.ts, so future billing can reuse the same in-memory rows; bag numbers group rows and are never record IDs. Rows reference client IDs and retain name/city snapshots only as a fallback if a client is deleted.
