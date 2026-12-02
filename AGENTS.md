@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Demo data lives in src/data/*.ts, module list (nav + placeholders) in src/data/modules.ts — single place to swap in real data later.
 - App shell (sidebar + header) is src/components/layout/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
+- Clientes live in ClientesContext (src/context), mounted in __root.tsx, so future modules (Ventas) can read/select them; Cliente.id is internal, never the cédula.
