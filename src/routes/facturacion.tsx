@@ -25,13 +25,13 @@ export const Route = createFileRoute("/facturacion")({
       {
         name: "description",
         content:
-          "Resumen de compra por cliente y funda, con artículos, subtotales y total general en el prototipo De Moda con Vivi.",
+          "Resumen de compra por cliente y funda, con artículos de ropa y chucherías, subtotales y total general en el prototipo De Moda con Vivi.",
       },
       { property: "og:title", content: "Facturación · De Moda con Vivi" },
       {
         property: "og:description",
         content:
-          "Resumen de compra por cliente y funda, con artículos, subtotales y total general en el prototipo De Moda con Vivi.",
+          "Resumen de compra por cliente y funda, con artículos de ropa y chucherías, subtotales y total general en el prototipo De Moda con Vivi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -160,7 +160,7 @@ function FacturacionPage() {
             {!cliente
               ? "Selecciona un cliente para consultar sus compras."
               : !fundas.length
-                ? "Este cliente no tiene compras ni fundas registradas en Ventas de ropa."
+                ? "Este cliente no tiene compras ni fundas registradas en Ventas de ropa ni Chucherías."
                 : "Selecciona una funda para ver los artículos y el total general."}
           </CardContent>
         </Card>

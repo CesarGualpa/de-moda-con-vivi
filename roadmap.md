@@ -10,3 +10,10 @@
 - [x] Selector de cliente y fundas derivadas del estado compartido de ventas.
 - [x] Resumen imprimible con artículos, subtotales y un único total general.
 - [x] Verificar consulta, actualización de registros e impresión en la vista previa.
+
+# Chucherías
+
+- [x] Unificar registros por categoría con clientes y fundas compartidos.
+- [x] Formulario, listado, búsqueda y filtros de Chucherías.
+- [x] Resumen de compra unificado de ropa y chucherías.
+- [x] Pruebas de reglas y verificación en escritorio y móvil.

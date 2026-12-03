@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,10 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
+
 - Demo data lives in src/data/*.ts, module list (nav + placeholders) in src/data/modules.ts — single place to swap in real data later.
 - App shell (sidebar + header) is src/components/layout/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
 - Clientes live in ClientesContext (src/context), mounted in __root.tsx, so future modules (Ventas) can read/select them; Cliente.id is internal, never the cédula.
-- Clothing-sale records live in VentasRopaContext inside ClientesProvider at the root, with validation/calculation in src/lib/ventas-ropa.ts, so future billing can reuse the same in-memory rows; bag numbers group rows and are never record IDs. Rows reference client IDs and retain name/city snapshots only as a fallback if a client is deleted.
+- All sale records live in VentasRopaContext inside ClientesProvider, differentiated by categoria; validation, totals and bag ownership use the full collection so clothing, candy and billing cannot diverge. Bag numbers group rows, never identify records; client snapshots are deletion fallbacks.
+- VentasPage and VentaFormDialog serve both sale categories with category-specific article controls, preserving a single set of list and form behaviors.

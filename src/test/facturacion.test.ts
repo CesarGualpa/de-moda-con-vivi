@@ -20,10 +20,12 @@ describe("resumen de compra", () => {
   });
 
   it("refleja artículos agregados posteriormente a una funda existente", () => {
+    const primeraVenta = demoVentasRopa[0];
+    if (!primeraVenta) throw new Error("Falta la venta de ejemplo");
     const ventas = [
       ...demoVentasRopa,
       {
-        ...demoVentasRopa[0]!,
+        ...primeraVenta,
         id: "ropa-nueva",
         articulo: "Otro",
         precio: 4.5,

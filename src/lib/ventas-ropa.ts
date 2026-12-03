@@ -10,7 +10,9 @@ export const articulosRopa = [
   "Otro",
 ] as const;
 export type ArticuloInput = { articulo: string; precio: number; cantidad: number };
+export type CategoriaVenta = "ROPA" | "CHUCHERÍAS";
 export type VentaRopa = ArticuloInput & {
+  categoria: CategoriaVenta;
   id: string;
   clienteId: string;
   nombreCliente: string;
@@ -19,6 +21,7 @@ export type VentaRopa = ArticuloInput & {
   fecha: string;
 };
 export type VentaInput = {
+  categoria?: CategoriaVenta;
   clienteId: string;
   funda: string;
   fecha: string;
@@ -77,6 +80,7 @@ export function crearRegistros(
   if (!cliente) throw new Error("El cliente ya no está disponible.");
   return input.articulos.map((a) => ({
     id: newId(),
+    categoria: input.categoria ?? "ROPA",
     clienteId: cliente.id,
     nombreCliente: cliente.nombre,
     ciudad: cliente.ciudad,
@@ -99,7 +103,7 @@ export function filtrarVentas(
     return (
       (!q || [nombre, v.articulo, v.funda].some((s) => s.toLocaleLowerCase("es").includes(q))) &&
       (!filtros.articulo ||
-        (filtros.articulo === "Otro"
+        (filtros.articulo === "Otro" && v.categoria === "ROPA"
           ? !articulosRopa.slice(0, -1).some((a) => a === v.articulo)
           : v.articulo === filtros.articulo)) &&
       (!filtros.desde || v.fecha >= filtros.desde) &&

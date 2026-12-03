@@ -28,6 +28,7 @@ import {
   totalVentas,
   validateVenta,
   type VentaInput,
+  type CategoriaVenta,
 } from "@/lib/ventas-ropa";
 import { formatUSD } from "@/lib/format";
 
@@ -40,7 +41,13 @@ const nuevaLinea = (): Linea => ({
   cantidad: "1",
 });
 
-export function VentaFormDialog({ onClose }: { onClose: () => void }) {
+export function VentaFormDialog({
+  onClose,
+  categoria = "ROPA",
+}: {
+  onClose: () => void;
+  categoria?: CategoriaVenta;
+}) {
   const { clientes } = useClientes();
   const { ventas, addVenta } = useVentasRopa();
   const [clienteId, setClienteId] = useState("");
@@ -58,7 +65,7 @@ export function VentaFormDialog({ onClose }: { onClose: () => void }) {
     ...new Set(ventas.filter((v) => v.clienteId !== clienteId).map((v) => v.funda)),
   ];
   const articulos = lineas.map((l) => ({
-    articulo: l.tipo === "Otro" ? l.otro : l.tipo,
+    articulo: categoria === "CHUCHERÍAS" || l.tipo === "Otro" ? l.otro : l.tipo,
     precio: Number(l.precio),
     cantidad: Number(l.cantidad),
   }));
@@ -69,7 +76,7 @@ export function VentaFormDialog({ onClose }: { onClose: () => void }) {
     setLineas((rows) => rows.map((l) => (l.key === key ? { ...l, ...patch } : l)));
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const input: VentaInput = { clienteId, fecha, funda, articulos };
+    const input: VentaInput = { categoria, clienteId, fecha, funda, articulos };
     const errs = validateVenta(input, clientes, ventas);
     setErrors(errs);
     if (errs.length) return;
@@ -93,7 +100,9 @@ export function VentaFormDialog({ onClose }: { onClose: () => void }) {
     >
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="font-display">Nueva venta de ropa</DialogTitle>
+          <DialogTitle className="font-display">
+            {categoria === "ROPA" ? "Nueva venta de ropa" : "Nueva venta de chucherías"}
+          </DialogTitle>
           <DialogDescription>Registro de compra · USD · DEMOSTRACIÓN</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} noValidate className="grid gap-5">
@@ -195,18 +204,26 @@ export function VentaFormDialog({ onClose }: { onClose: () => void }) {
                   <div className="grid items-end gap-3 grid-cols-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
                     <div className="grid gap-1.5 col-span-2 sm:col-span-1">
                       <Label htmlFor={`tipo-${l.key}`}>Artículo *</Label>
-                      <Select value={l.tipo} onValueChange={(tipo) => update(l.key, { tipo })}>
-                        <SelectTrigger id={`tipo-${l.key}`}>
-                          <SelectValue placeholder="Seleccionar artículo" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {articulosRopa.map((tipo) => (
-                            <SelectItem key={tipo} value={tipo}>
-                              {tipo}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      {categoria === "CHUCHERÍAS" ? (
+                        <Input
+                          id={`tipo-${l.key}`}
+                          value={l.otro}
+                          onChange={(e) => update(l.key, { otro: e.target.value })}
+                        />
+                      ) : (
+                        <Select value={l.tipo} onValueChange={(tipo) => update(l.key, { tipo })}>
+                          <SelectTrigger id={`tipo-${l.key}`}>
+                            <SelectValue placeholder="Seleccionar artículo" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {articulosRopa.map((tipo) => (
+                              <SelectItem key={tipo} value={tipo}>
+                                {tipo}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
                     </div>
                     <div className="grid gap-1.5">
                       <Label htmlFor={`precio-${l.key}`}>Precio USD *</Label>
@@ -244,7 +261,7 @@ export function VentaFormDialog({ onClose }: { onClose: () => void }) {
                       <Trash2 className="size-4 text-destructive" />
                     </Button>
                   </div>
-                  {l.tipo === "Otro" && (
+                  {categoria === "ROPA" && l.tipo === "Otro" && (
                     <div className="grid gap-1.5">
                       <Label htmlFor={`otro-${l.key}`}>Nombre del artículo *</Label>
                       <Input

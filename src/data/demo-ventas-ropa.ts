@@ -3,6 +3,7 @@ import type { VentaRopa } from "@/lib/ventas-ropa";
 // Registros ficticios; los identificadores de cliente corresponden a demo-clientes.
 export const demoVentasRopa: VentaRopa[] = [
   {
+    categoria: "ROPA",
     id: "ropa-001",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
@@ -14,6 +15,7 @@ export const demoVentasRopa: VentaRopa[] = [
     cantidad: 2,
   },
   {
+    categoria: "ROPA",
     id: "ropa-002",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
@@ -25,6 +27,7 @@ export const demoVentasRopa: VentaRopa[] = [
     cantidad: 1,
   },
   {
+    categoria: "ROPA",
     id: "ropa-003",
     clienteId: "cli-002",
     nombreCliente: "Daniela Andrade",
@@ -36,6 +39,7 @@ export const demoVentasRopa: VentaRopa[] = [
     cantidad: 1,
   },
   {
+    categoria: "ROPA",
     id: "ropa-004",
     clienteId: "cli-003",
     nombreCliente: "Gabriela Mendoza",
@@ -47,6 +51,7 @@ export const demoVentasRopa: VentaRopa[] = [
     cantidad: 2,
   },
   {
+    categoria: "ROPA",
     id: "ropa-005",
     clienteId: "cli-004",
     nombreCliente: "Valeria Castro",
@@ -58,6 +63,7 @@ export const demoVentasRopa: VentaRopa[] = [
     cantidad: 3,
   },
   {
+    categoria: "ROPA",
     id: "ropa-006",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",

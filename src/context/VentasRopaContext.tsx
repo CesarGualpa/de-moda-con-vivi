@@ -1,5 +1,6 @@
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { useClientes } from "@/context/ClientesContext";
+import { demoVentasChucherias } from "@/data/demo-ventas-chucherias";
 import { demoVentasRopa } from "@/data/demo-ventas-ropa";
 import { crearRegistros, type VentaInput, type VentaRopa } from "@/lib/ventas-ropa";
 
@@ -8,7 +9,7 @@ const VentasRopaContext = createContext<Ctx | null>(null);
 
 export function VentasRopaProvider({ children }: { children: ReactNode }) {
   const { clientes } = useClientes();
-  const [ventas, setVentas] = useState(demoVentasRopa);
+  const [ventas, setVentas] = useState([...demoVentasRopa, ...demoVentasChucherias]);
   const current = useRef(ventas);
   const addVenta = (input: VentaInput) => {
     const nuevos = crearRegistros(input, clientes, current.current, () => crypto.randomUUID());
