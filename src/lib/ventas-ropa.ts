@@ -14,6 +14,8 @@ export type CategoriaVenta = "ROPA" | "CHUCHERÍAS";
 export type VentaRopa = ArticuloInput & {
   categoria: CategoriaVenta;
   id: string;
+  /** Agrupa los artículos guardados juntos; no es el número de funda. */
+  operacionId: string;
   clienteId: string;
   nombreCliente: string;
   ciudad: string;
@@ -78,8 +80,11 @@ export function crearRegistros(
   if (errors.length) throw new Error(errors.join(" "));
   const cliente = clientes.find((c) => c.id === input.clienteId);
   if (!cliente) throw new Error("El cliente ya no está disponible.");
-  return input.articulos.map((a) => ({
-    id: newId(),
+  const registros = input.articulos.map((a) => ({ id: newId(), articulo: a }));
+  const operacionId = newId();
+  return registros.map(({ id, articulo: a }) => ({
+    id,
+    operacionId,
     categoria: input.categoria ?? "ROPA",
     clienteId: cliente.id,
     nombreCliente: cliente.nombre,
@@ -111,3 +116,7 @@ export function filtrarVentas(
     );
   });
 }
+
+/** Cuenta operaciones de venta (artículos guardados juntos), nunca fundas. */
+export const contarOperaciones = (ventas: VentaRopa[]) =>
+  new Set(ventas.map((v) => v.operacionId)).size;

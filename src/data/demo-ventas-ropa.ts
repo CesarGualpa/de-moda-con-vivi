@@ -5,6 +5,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-001",
+    operacionId: "op-ropa-001",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
     ciudad: "Guayaquil",
@@ -17,6 +18,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-002",
+    operacionId: "op-ropa-001",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
     ciudad: "Guayaquil",
@@ -29,6 +31,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-003",
+    operacionId: "op-ropa-003",
     clienteId: "cli-002",
     nombreCliente: "Daniela Andrade",
     ciudad: "Quito",
@@ -41,6 +44,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-004",
+    operacionId: "op-ropa-004",
     clienteId: "cli-003",
     nombreCliente: "Gabriela Mendoza",
     ciudad: "Cuenca",
@@ -53,6 +57,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-005",
+    operacionId: "op-ropa-005",
     clienteId: "cli-004",
     nombreCliente: "Valeria Castro",
     ciudad: "Manta",
@@ -65,6 +70,7 @@ export const demoVentasRopa: VentaRopa[] = [
   {
     categoria: "ROPA",
     id: "ropa-006",
+    operacionId: "op-ropa-006",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
     ciudad: "Guayaquil",

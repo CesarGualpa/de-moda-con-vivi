@@ -4,6 +4,7 @@ import type { VentaRopa } from "@/lib/ventas-ropa";
 export const demoVentasChucherias: VentaRopa[] = [
   {
     id: "chuch-001",
+    operacionId: "op-chuch-001",
     categoria: "CHUCHERÍAS",
     clienteId: "cli-001",
     nombreCliente: "María Fernanda López",
@@ -16,6 +17,7 @@ export const demoVentasChucherias: VentaRopa[] = [
   },
   {
     id: "chuch-002",
+    operacionId: "op-chuch-002",
     categoria: "CHUCHERÍAS",
     clienteId: "cli-002",
     nombreCliente: "Daniela Andrade",
@@ -28,6 +30,7 @@ export const demoVentasChucherias: VentaRopa[] = [
   },
   {
     id: "chuch-003",
+    operacionId: "op-chuch-003",
     categoria: "CHUCHERÍAS",
     clienteId: "cli-004",
     nombreCliente: "Valeria Castro",
