@@ -6,13 +6,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
-        <AppSidebar />
+        <div className="contents print:hidden">
+          <AppSidebar />
+        </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur">
+          <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur print:hidden">
             <SidebarTrigger />
             <span className="text-sm text-muted-foreground">Prototipo · De Moda con Vivi</span>
           </header>
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
         </div>
       </div>
     </SidebarProvider>

@@ -1,5 +1,12 @@
 # Ventas de ropa
+
 - [x] Modelo, datos ficticios y estado compartido de registros por funda.
 - [x] Formulario con cliente compartido, fundas y múltiples artículos.
 - [x] Tabla, búsqueda, filtros y totales calculados.
 - [x] Pruebas de reglas y recorrido en vista previa, escritorio y móvil.
+
+# Facturación
+
+- [x] Selector de cliente y fundas derivadas del estado compartido de ventas.
+- [x] Resumen imprimible con artículos, subtotales y un único total general.
+- [x] Verificar consulta, actualización de registros e impresión en la vista previa.

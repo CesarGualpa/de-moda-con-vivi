@@ -169,5 +169,30 @@
   box-shadow: var(--shadow-soft);
 }
 @layer base {
-  body { font-family: var(--font-sans); }
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  #resumen-compra {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #resumen-compra .overflow-x-auto {
+    overflow: visible;
+  }
 }
