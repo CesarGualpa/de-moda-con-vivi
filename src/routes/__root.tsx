@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/layout/AppShell";
 import { ClientesProvider } from "@/context/ClientesContext";
 import { VentasRopaProvider } from "@/context/VentasRopaContext";
+import { CostosPacaProvider } from "@/context/CostosPacaContext";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -138,10 +139,12 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ClientesProvider>
         <VentasRopaProvider>
-          <AppShell>
-            <Outlet />
-          </AppShell>
-          <Toaster richColors position="top-right" />
+          <CostosPacaProvider>
+            <AppShell>
+              <Outlet />
+            </AppShell>
+            <Toaster richColors position="top-right" />
+          </CostosPacaProvider>
         </VentasRopaProvider>
       </ClientesProvider>
     </QueryClientProvider>

@@ -17,3 +17,10 @@
 - [x] Formulario, listado, búsqueda y filtros de Chucherías.
 - [x] Resumen de compra unificado de ropa y chucherías.
 - [x] Pruebas de reglas y verificación en escritorio y móvil.
+
+# Ganancias
+
+- [x] Indicadores de venta total de ropa, costos de pacas y ganancia estimada.
+- [x] Costos ficticios en memoria, formulario validado y tabla.
+- [x] Filtro de período común, resumen visual y avisos de alcance provisional.
+- [x] Pruebas de reglas y verificación en escritorio y móvil.

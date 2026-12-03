@@ -38,3 +38,4 @@ use the editor.
 - Clientes live in ClientesContext (src/context), mounted in __root.tsx, so future modules (Ventas) can read/select them; Cliente.id is internal, never the cédula.
 - All sale records live in VentasRopaContext inside ClientesProvider, differentiated by categoria; validation, totals and bag ownership use the full collection so clothing, candy and billing cannot diverge. Bag numbers group rows, never identify records; client snapshots are deletion fallbacks.
 - VentasPage and VentaFormDialog serve both sale categories with category-specific article controls, preserving a single set of list and form behaviors.
+- Pacas costs live in CostosPacaContext, mounted in __root.tsx, so Ganancias retains in-memory additions while navigating; its estimated profit derives only from shared clothing sales and those costs for the same selected period.
