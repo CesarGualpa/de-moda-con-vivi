@@ -18,7 +18,7 @@ import { useVentasRopa } from "@/context/VentasRopaContext";
 import { obtenerResumenCompra } from "@/lib/facturacion";
 import { fundasCliente } from "@/lib/ventas-ropa";
 
-export const Route = createFileRoute("/facturacion")({
+export const Route = createFileRoute("/_simulated/facturacion")({
   head: () => ({
     meta: [
       { title: "Facturación · De Moda con Vivi" },

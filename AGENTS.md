@@ -34,10 +34,11 @@ use the editor.
 ## Project rules
 
 - Demo data lives in src/data/*.ts, module list (nav + placeholders) in src/data/modules.ts — single place to swap in real data later.
-- App shell (sidebar + header) is src/components/layout/AppShell.tsx, wrapped around <Outlet /> in __root.tsx.
+- AppShell wraps Outlet in the pathless _simulated layout, while shared data providers stay mounted in __root.tsx so signing in or out never resets module data during navigation.
 - Clientes live in ClientesContext (src/context), mounted in __root.tsx, so future modules (Ventas) can read/select them; Cliente.id is internal, never the cédula.
 - All sale records live in VentasRopaContext inside ClientesProvider, differentiated by categoria; validation, totals and bag ownership use the full collection so clothing, candy and billing cannot diverge. Bag numbers group rows, never identify records; client snapshots are deletion fallbacks.
 - VentasPage and VentaFormDialog serve both sale categories with category-specific article controls, preserving a single set of list and form behaviors.
 - Pacas costs live in CostosPacaContext, mounted in __root.tsx, so Ganancias retains in-memory additions while navigating; its estimated profit derives only from shared clothing sales and those costs for the same selected period.
 - Sale rows carry operacionId (shared by articles saved together); dashboard counts operations by it, never by funda. Dashboard metrics derive in src/lib/dashboard.ts from shared contexts and calcularGanancias.
 - Render the uploaded business logo through BrandLogo in the sidebar and purchase summary; share its asset pointer to keep both presentations consistent.
+- Simulated auth uses a per-router store exposed through React Context; client-only guards restore only a boolean sessionStorage flag, because this educational UI gate is not real authentication or server security.

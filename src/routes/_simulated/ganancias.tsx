@@ -29,7 +29,7 @@ const formatPeriodo = (periodo: string) =>
     timeZone: "UTC",
   }).format(new Date(`${periodo}-01T00:00:00Z`));
 
-export const Route = createFileRoute("/ganancias")({
+export const Route = createFileRoute("/_simulated/ganancias")({
   head: () => ({
     meta: [
       { title: "Ganancias · De Moda con Vivi" },

@@ -13,7 +13,7 @@ import { useCostosPaca } from "@/context/CostosPacaContext";
 import { nombrePeriodo, resumenDashboard, ventasMensuales } from "@/lib/dashboard";
 import { formatUSD } from "@/lib/format";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_simulated/")({
   head: () => ({
     meta: [
       { title: "Inicio · De Moda con Vivi" },

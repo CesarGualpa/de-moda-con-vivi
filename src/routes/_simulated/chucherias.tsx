@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VentasPage } from "@/components/ventas-ropa/VentasPage";
 
-export const Route = createFileRoute("/chucherias")({
+export const Route = createFileRoute("/_simulated/chucherias")({
   head: () => ({
     meta: [
       { title: "Chucherías · De Moda con Vivi" },

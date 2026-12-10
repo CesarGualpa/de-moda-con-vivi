@@ -30,3 +30,9 @@
 - [x] Logo original en barra lateral, resumen de compra e icono del navegador.
 - [x] Eliminar avisos rosados de los cinco módulos y guiones de celdas vacías.
 - [x] Verificar presentación y conservar los recorridos existentes.
+
+# Inicio de sesión simulado
+
+- [x] Login con credenciales ficticias y estado compartido por pestaña.
+- [x] Acceso simulado a los seis módulos y cierre de sesión sin cambiar sus datos.
+- [x] Pruebas de validación, navegación directa, recarga y cierre de sesión en escritorio y móvil.

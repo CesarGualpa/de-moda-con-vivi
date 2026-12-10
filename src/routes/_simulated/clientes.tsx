@@ -13,7 +13,7 @@ import { DeleteClienteDialog } from "@/components/clientes/DeleteClienteDialog";
 import { useClientes } from "@/context/ClientesContext";
 import { filterClientes, type Cliente, type ClienteInput } from "@/lib/clientes";
 
-export const Route = createFileRoute("/clientes")({
+export const Route = createFileRoute("/_simulated/clientes")({
   head: () => ({
     meta: [
       { title: "Clientes · De Moda con Vivi" },

@@ -12,7 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AppShell } from "@/components/layout/AppShell";
+import { SimulatedAuthProvider } from "@/context/SimulatedAuthContext";
+import type { SimulatedAuth } from "@/lib/simulated-auth";
 import { ClientesProvider } from "@/context/ClientesContext";
 import { VentasRopaProvider } from "@/context/VentasRopaContext";
 import { CostosPacaProvider } from "@/context/CostosPacaContext";
@@ -78,7 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient; auth: SimulatedAuth }>()({
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -132,21 +133,21 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, auth } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SimulatedAuthProvider auth={auth}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ClientesProvider>
         <VentasRopaProvider>
           <CostosPacaProvider>
-            <AppShell>
-              <Outlet />
-            </AppShell>
+            <Outlet />
             <Toaster richColors position="top-right" />
           </CostosPacaProvider>
         </VentasRopaProvider>
       </ClientesProvider>
+      </SimulatedAuthProvider>
     </QueryClientProvider>
   );
 }

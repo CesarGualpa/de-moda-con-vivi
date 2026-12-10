@@ -9,73 +9,89 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ChucheriasRouteImport } from './routes/chucherias'
-import { Route as ClientesRouteImport } from './routes/clientes'
-import { Route as FacturacionRouteImport } from './routes/facturacion'
-import { Route as GananciasRouteImport } from './routes/ganancias'
-import { Route as VentasRopaRouteImport } from './routes/ventas-ropa'
+import { Route as SimulatedRouteRouteImport } from './routes/_simulated/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SimulatedIndexRouteImport } from './routes/_simulated/index'
+import { Route as SimulatedChucheriasRouteImport } from './routes/_simulated/chucherias'
+import { Route as SimulatedClientesRouteImport } from './routes/_simulated/clientes'
+import { Route as SimulatedFacturacionRouteImport } from './routes/_simulated/facturacion'
+import { Route as SimulatedGananciasRouteImport } from './routes/_simulated/ganancias'
+import { Route as SimulatedVentasRopaRouteImport } from './routes/_simulated/ventas-ropa'
 
-const IndexRoute = IndexRouteImport.update({
+const SimulatedRouteRoute = SimulatedRouteRouteImport.update({
+  id: '/_simulated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulatedIndexRoute = SimulatedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
-const ChucheriasRoute = ChucheriasRouteImport.update({
+const SimulatedChucheriasRoute = SimulatedChucheriasRouteImport.update({
   id: '/chucherias',
   path: '/chucherias',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
-const ClientesRoute = ClientesRouteImport.update({
+const SimulatedClientesRoute = SimulatedClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
-const FacturacionRoute = FacturacionRouteImport.update({
+const SimulatedFacturacionRoute = SimulatedFacturacionRouteImport.update({
   id: '/facturacion',
   path: '/facturacion',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
-const GananciasRoute = GananciasRouteImport.update({
+const SimulatedGananciasRoute = SimulatedGananciasRouteImport.update({
   id: '/ganancias',
   path: '/ganancias',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
-const VentasRopaRoute = VentasRopaRouteImport.update({
+const SimulatedVentasRopaRoute = SimulatedVentasRopaRouteImport.update({
   id: '/ventas-ropa',
   path: '/ventas-ropa',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SimulatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/chucherias': typeof ChucheriasRoute
-  '/clientes': typeof ClientesRoute
-  '/facturacion': typeof FacturacionRoute
-  '/ganancias': typeof GananciasRoute
-  '/ventas-ropa': typeof VentasRopaRoute
+  '/': typeof SimulatedIndexRoute
+  '/login': typeof LoginRoute
+  '/chucherias': typeof SimulatedChucheriasRoute
+  '/clientes': typeof SimulatedClientesRoute
+  '/facturacion': typeof SimulatedFacturacionRoute
+  '/ganancias': typeof SimulatedGananciasRoute
+  '/ventas-ropa': typeof SimulatedVentasRopaRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/chucherias': typeof ChucheriasRoute
-  '/clientes': typeof ClientesRoute
-  '/facturacion': typeof FacturacionRoute
-  '/ganancias': typeof GananciasRoute
-  '/ventas-ropa': typeof VentasRopaRoute
+  '/login': typeof LoginRoute
+  '/chucherias': typeof SimulatedChucheriasRoute
+  '/clientes': typeof SimulatedClientesRoute
+  '/facturacion': typeof SimulatedFacturacionRoute
+  '/ganancias': typeof SimulatedGananciasRoute
+  '/ventas-ropa': typeof SimulatedVentasRopaRoute
+  '/': typeof SimulatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/chucherias': typeof ChucheriasRoute
-  '/clientes': typeof ClientesRoute
-  '/facturacion': typeof FacturacionRoute
-  '/ganancias': typeof GananciasRoute
-  '/ventas-ropa': typeof VentasRopaRoute
+  '/_simulated': typeof SimulatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_simulated/chucherias': typeof SimulatedChucheriasRoute
+  '/_simulated/clientes': typeof SimulatedClientesRoute
+  '/_simulated/facturacion': typeof SimulatedFacturacionRoute
+  '/_simulated/ganancias': typeof SimulatedGananciasRoute
+  '/_simulated/ventas-ropa': typeof SimulatedVentasRopaRoute
+  '/_simulated/': typeof SimulatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
     | '/chucherias'
     | '/clientes'
     | '/facturacion'
@@ -83,85 +99,116 @@ export interface FileRouteTypes {
     | '/ventas-ropa'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/login'
     | '/chucherias'
     | '/clientes'
     | '/facturacion'
     | '/ganancias'
     | '/ventas-ropa'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/chucherias'
-    | '/clientes'
-    | '/facturacion'
-    | '/ganancias'
-    | '/ventas-ropa'
+    | '/_simulated'
+    | '/login'
+    | '/_simulated/chucherias'
+    | '/_simulated/clientes'
+    | '/_simulated/facturacion'
+    | '/_simulated/ganancias'
+    | '/_simulated/ventas-ropa'
+    | '/_simulated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ChucheriasRoute: typeof ChucheriasRoute
-  ClientesRoute: typeof ClientesRoute
-  FacturacionRoute: typeof FacturacionRoute
-  GananciasRoute: typeof GananciasRoute
-  VentasRopaRoute: typeof VentasRopaRoute
+  SimulatedRouteRoute: typeof SimulatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_simulated': {
+      id: '/_simulated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SimulatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_simulated/': {
+      id: '/_simulated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedIndexRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
-    '/chucherias': {
-      id: '/chucherias'
+    '/_simulated/chucherias': {
+      id: '/_simulated/chucherias'
       path: '/chucherias'
       fullPath: '/chucherias'
-      preLoaderRoute: typeof ChucheriasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedChucheriasRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
-    '/clientes': {
-      id: '/clientes'
+    '/_simulated/clientes': {
+      id: '/_simulated/clientes'
       path: '/clientes'
       fullPath: '/clientes'
-      preLoaderRoute: typeof ClientesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedClientesRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
-    '/facturacion': {
-      id: '/facturacion'
+    '/_simulated/facturacion': {
+      id: '/_simulated/facturacion'
       path: '/facturacion'
       fullPath: '/facturacion'
-      preLoaderRoute: typeof FacturacionRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedFacturacionRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
-    '/ganancias': {
-      id: '/ganancias'
+    '/_simulated/ganancias': {
+      id: '/_simulated/ganancias'
       path: '/ganancias'
       fullPath: '/ganancias'
-      preLoaderRoute: typeof GananciasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedGananciasRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
-    '/ventas-ropa': {
-      id: '/ventas-ropa'
+    '/_simulated/ventas-ropa': {
+      id: '/_simulated/ventas-ropa'
       path: '/ventas-ropa'
       fullPath: '/ventas-ropa'
-      preLoaderRoute: typeof VentasRopaRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SimulatedVentasRopaRouteImport
+      parentRoute: typeof SimulatedRouteRoute
     }
   }
 }
 
+interface SimulatedRouteRouteChildren {
+  SimulatedChucheriasRoute: typeof SimulatedChucheriasRoute
+  SimulatedClientesRoute: typeof SimulatedClientesRoute
+  SimulatedFacturacionRoute: typeof SimulatedFacturacionRoute
+  SimulatedGananciasRoute: typeof SimulatedGananciasRoute
+  SimulatedVentasRopaRoute: typeof SimulatedVentasRopaRoute
+  SimulatedIndexRoute: typeof SimulatedIndexRoute
+}
+
+const SimulatedRouteRouteChildren: SimulatedRouteRouteChildren = {
+  SimulatedChucheriasRoute: SimulatedChucheriasRoute,
+  SimulatedClientesRoute: SimulatedClientesRoute,
+  SimulatedFacturacionRoute: SimulatedFacturacionRoute,
+  SimulatedGananciasRoute: SimulatedGananciasRoute,
+  SimulatedVentasRopaRoute: SimulatedVentasRopaRoute,
+  SimulatedIndexRoute: SimulatedIndexRoute,
+}
+
+const SimulatedRouteRouteWithChildren = SimulatedRouteRoute._addFileChildren(
+  SimulatedRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ChucheriasRoute: ChucheriasRoute,
-  ClientesRoute: ClientesRoute,
-  FacturacionRoute: FacturacionRoute,
-  GananciasRoute: GananciasRoute,
-  VentasRopaRoute: VentasRopaRoute,
+  SimulatedRouteRoute: SimulatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
