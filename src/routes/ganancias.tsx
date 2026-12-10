@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Info, Package, Plus, Shirt, TrendingUp } from "lucide-react";
+import { Package, Plus, Shirt, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { DemoBadge } from "@/components/DemoBadge";
 import { PageHeader } from "@/components/PageHeader";
@@ -74,20 +74,6 @@ function GananciasPage() {
           </div>
         }
       />
-
-      <div className="mb-5 flex items-start gap-2 rounded-lg border border-dashed bg-accent/50 p-3 text-sm text-accent-foreground">
-        <Info className="mt-0.5 size-4 shrink-0" />
-        <div className="space-y-1">
-          <p>
-            <strong>Cálculo provisional y simplificado:</strong> la ganancia estimada no incluye
-            necesariamente todos los gastos del negocio y debe validarse con el cliente.
-          </p>
-          <p>
-            Las ventas de chucherías se presentan por separado en su módulo y no se incluyen
-            inicialmente en esta fórmula, porque su tratamiento todavía no fue definido.
-          </p>
-        </div>
-      </div>
 
       <div className="mb-5 grid gap-3 border-y py-4 sm:grid-cols-[minmax(0,20rem)_1fr] sm:items-end">
         <div className="grid gap-1.5">

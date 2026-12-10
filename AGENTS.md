@@ -40,3 +40,4 @@ use the editor.
 - VentasPage and VentaFormDialog serve both sale categories with category-specific article controls, preserving a single set of list and form behaviors.
 - Pacas costs live in CostosPacaContext, mounted in __root.tsx, so Ganancias retains in-memory additions while navigating; its estimated profit derives only from shared clothing sales and those costs for the same selected period.
 - Sale rows carry operacionId (shared by articles saved together); dashboard counts operations by it, never by funda. Dashboard metrics derive in src/lib/dashboard.ts from shared contexts and calcularGanancias.
+- Render the uploaded business logo through BrandLogo in the sidebar and purchase summary; share its asset pointer to keep both presentations consistent.

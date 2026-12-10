@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Info, Plus, Search, X } from "lucide-react";
+import { Plus, Search, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { DemoBadge } from "@/components/DemoBadge";
 import { Button } from "@/components/ui/button";
@@ -46,20 +46,6 @@ export function VentasPage({ categoria }: { categoria: CategoriaVenta }) {
           </Button>
         }
       />
-      <div className="mb-5 flex items-start gap-2 rounded-lg border border-dashed bg-accent/50 p-3 text-sm text-accent-foreground">
-        <Info className="mt-0.5 size-4 shrink-0" />
-        <p>
-          {!esRopa && (
-            <>
-              La relación entre chucherías, clientes y fundas es una{" "}
-              <strong>suposición provisional</strong> para validar con el cliente.{" "}
-            </>
-          )}
-          La agrupación por funda y su asignación exclusiva a un cliente son{" "}
-          <strong>reglas provisionales</strong>, pendientes de validar. Una funda puede repetirse en
-          varios artículos. Los cambios se pierden al recargar.
-        </p>
-      </div>
       <div className="grid gap-3 border-y py-4 mb-5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="grid gap-1.5">
           <Label htmlFor="ventas-buscar">Buscar</Label>

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Search, Info } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -68,10 +68,6 @@ function ClientesPage() {
         description="Registro y consulta de clientes del negocio."
         extra={<Button onClick={openNew} className="self-start sm:self-auto"><Plus className="size-4" />Nuevo cliente</Button>}
       />
-      <div className="mb-4 flex items-start gap-2 rounded-xl border border-dashed bg-accent/50 p-3 text-sm text-accent-foreground">
-        <Info className="mt-0.5 size-4 shrink-0" />
-        <p>Las opciones de <strong>editar</strong> y <strong>eliminar</strong> son funcionalidades propuestas, pendientes de validar con el cliente. Los cambios se pierden al recargar la página.</p>
-      </div>
       <Card className="shadow-soft">
         <CardContent className="p-4 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

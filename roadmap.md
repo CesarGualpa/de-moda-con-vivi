@@ -24,3 +24,9 @@
 - [x] Costos ficticios en memoria, formulario validado y tabla.
 - [x] Filtro de período común, resumen visual y avisos de alcance provisional.
 - [x] Pruebas de reglas y verificación en escritorio y móvil.
+
+# Presentación final
+
+- [x] Logo original en barra lateral, resumen de compra e icono del navegador.
+- [x] Eliminar avisos rosados de los cinco módulos y guiones de celdas vacías.
+- [x] Verificar presentación y conservar los recorridos existentes.

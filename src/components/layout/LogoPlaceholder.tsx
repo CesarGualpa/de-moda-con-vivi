@@ -1,17 +1,13 @@
-// Espacio reservado para el logo original de "De Moda con Vivi".
+import { BrandLogo } from "@/components/BrandLogo";
+
 export function LogoPlaceholder({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
-      <div
-        className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 text-[9px] font-medium text-primary"
-        title="Espacio para el logo"
-      >
-        LOGO
-      </div>
+    <div className={`flex items-center ${compact ? "justify-center" : "flex-col gap-2 py-2"}`}>
+      <BrandLogo className={compact ? "size-8" : "size-24"} />
       {!compact && (
-        <div className="min-w-0 leading-tight">
-          <p className="truncate font-display text-lg font-semibold text-sidebar-foreground">De Moda con Vivi</p>
-          <p className="truncate text-xs text-muted-foreground">Gestión comercial</p>
+        <div className="min-w-0 text-center leading-tight">
+          <p className="font-display text-lg font-semibold text-sidebar-foreground">De Moda con Vivi</p>
+          <p className="mt-1 text-xs text-muted-foreground">Gestión comercial</p>
         </div>
       )}
     </div>

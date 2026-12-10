@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Info, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { ResumenCompra } from "@/components/facturacion/ResumenCompra";
 import { Button } from "@/components/ui/button";
@@ -89,13 +89,6 @@ function FacturacionPage() {
             </Button>
           }
         />
-        <div className="mb-5 flex items-start gap-2 rounded-lg border border-dashed bg-accent/50 p-3 text-sm text-accent-foreground">
-          <Info className="mt-0.5 size-4 shrink-0" />
-          <p>
-            Este resumen es una demostración informativa, no una factura electrónica ni un
-            comprobante con validez tributaria.
-          </p>
-        </div>
         <Card className="mb-5">
           <CardContent className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
             <div className="grid gap-1.5">

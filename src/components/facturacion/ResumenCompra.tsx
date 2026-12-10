@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   Table,
   TableBody,
@@ -30,6 +31,7 @@ export function ResumenCompra({
     <Card id="resumen-compra" className="shadow-soft">
       <CardContent className="p-5 sm:p-8">
         <div className="border-b pb-5 text-center">
+          <BrandLogo className="mx-auto mb-3 size-20" />
           <p className="font-display text-2xl font-semibold text-brand-violet">De Moda con Vivi</p>
           <h2 className="mt-2 text-base font-bold tracking-wide text-foreground sm:text-lg">
             RESUMEN DE COMPRA - DEMOSTRACIÓN
@@ -54,7 +56,7 @@ export function ResumenCompra({
           </div>
           <div>
             <dt className="text-muted-foreground">Fecha de consulta</dt>
-            <dd className="mt-0.5 font-semibold text-foreground">{fechaConsulta || "—"}</dd>
+            <dd className="mt-0.5 font-semibold text-foreground">{fechaConsulta}</dd>
           </div>
         </dl>
 

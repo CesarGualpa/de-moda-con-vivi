@@ -7,8 +7,8 @@ import { modules } from "@/data/modules";
 import { LogoPlaceholder } from "./LogoPlaceholder";
 
 export function AppSidebar() {
-  const { state } = useSidebar();
-  const collapsed = state === "collapsed";
+  const { state, isMobile } = useSidebar();
+  const collapsed = state === "collapsed" && !isMobile;
   const path = useRouterState({ select: (r) => r.location.pathname });
 
   return (
